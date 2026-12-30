@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comicarr</title>
+  <link rel="icon" type="image/svg+xml" href="/static/logo.svg" />
+  <link rel="stylesheet" href="/static/styles.css?v=2" />
+</head>
+<body>
+  <div id="app">
+    <!-- Top Servarr Header -->
+    <header class="topbar">
+      <div class="topbar-brand" onclick="navigate('comics')">
+        <img src="/static/logo.svg" alt="Comicarr" class="brand-logo" />
+        <span class="brand-name">Comicarr</span>
+      </div>
+
+      <div class="topbar-search-wrap">
+        <span class="search-icon" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </span>
+        <input id="globalSearch" type="text" placeholder="Search library or press Enter to add a comic..." autocomplete="off" />
+        <div id="globalSearchDropdown" class="search-dropdown hidden"></div>
+      </div>
+
+      <div class="topbar-right">
+        <button class="icon-btn" title="System Status" onclick="navigate('system/status')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </button>
+        <a class="icon-btn" href="http://localhost:8091" target="_blank" rel="noopener" title="Open Classic Mylar3 Engine">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+      </div>
+    </header>
+
+    <div class="shell">
+      <!-- Left Servarr Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav-list" id="sidebarNav"></nav>
+      </aside>
+
+      <!-- Main Workspace -->
+      <main class="main-wrap">
+        <div id="toolbar" class="toolbar"></div>
+        <div id="content" class="content"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Backdrop -->
+  <div id="modalOverlay" class="modal-overlay hidden">
+    <div id="modalBox" class="modal-box"></div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div id="toastStack" class="toast-stack"></div>
+
+  <script src="/static/app.js?v=4"></script>
+</body>
+</html>
